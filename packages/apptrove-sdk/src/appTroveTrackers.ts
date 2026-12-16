@@ -4,6 +4,7 @@
     import { AnalyticsEvent, AnalyticsEventParams, AnalyticsPayload, AppConfig, IntegrationsConfig } from '@gauntlet/types'
     import messaging from '@react-native-firebase/messaging';
     import { AuthorizationStatus } from '@react-native-firebase/messaging';
+    import { useAppStore } from '@gauntlet/state'
 
     const defaultEventsWhitelist = Object.values(AnalyticsEvent)
     const defaultParamsWhitelist = Object.values(AnalyticsEventParams)
@@ -105,7 +106,9 @@
             apptroveConfig.setDeferredDeeplinkCallbackListener(
                 (deepLinkData) => {
                     console.log('Deferred Deeplink Callback received');
-                    console.log('DeepLink Data:', JSON.stringify(deepLinkData));
+                    console.log('DeepLink Data:', JSON.stringify(deepLinkData?.sdkParams));
+                    const url = deepLinkData?.sdkParams?.deeplink_url
+                    if (url) useAppStore.getState().route.setInitialUrl(url)
                 }
             );
 
@@ -124,6 +127,9 @@
 
             ApptroveSDK.initialize(apptroveConfig);
 
+            if (Platform.OS === "ios") {
+                ApptroveSDK.subscribeAttributionlink()
+            }
 
             // ---------------------------------------------------------
             // PUSH TOKEN CONFIGURATION

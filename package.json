@@ -111,7 +111,7 @@
     "react": "19.1.0",
     "react-hook-form": "^7.29.0",
     "react-native": "0.81.0",
-    "react-native-apptrove": "2.0.1",
+    "react-native-apptrove": "2.0.9",
     "react-native-base64": "^0.2.1",
     "react-native-bootsplash": "6.3.11",
     "react-native-calendars": "^1.1304.1",
